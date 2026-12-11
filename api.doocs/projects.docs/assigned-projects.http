@@ -1,0 +1,39 @@
+### listing all assigned projects
+
+GET http://127.0.0.1:8000/assigned-projects/
+
+
+### create an assigned project
+
+POST  http://127.0.0.1:8000/assigned-projects/
+Content-Type: application/json
+
+{
+    "project": 1,
+    "coordinator": 3,
+    "developers": [8, 11, 14],
+    "duration": 6,
+    "start_date": "2026-12-11",
+    "tentative_end_date": "2027-05-18"
+}
+
+### retrieve an assigned projects
+
+GET http://127.0.0.1:8000/assigned-projects/fc383756-8de5-438c-9293-eb135b1a2b1f/
+
+### create an assigned project
+
+PATCH   http://127.0.0.1:8000/assigned-projects/fc383756-8de5-438c-9293-eb135b1a2b1f/
+Content-Type: application/json
+
+{
+    
+    "duration": 8
+}
+
+### delete an assigned projects
+
+DELETE  http://127.0.0.1:8000/assigned-projects/fc383756-8de5-438c-9293-eb135b1a2b1f/
+
+
+

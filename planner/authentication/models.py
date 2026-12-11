@@ -5,6 +5,8 @@ from django.contrib.auth.models import AbstractUser
 
 class RoleChoice(models.TextChoices):
 
+    USER = 'User', 'User'
+
     ADMIN = 'Admin' , 'Admin'
 
     COORDINATOR = 'Project Coordinator' , 'Project Coordinator'
@@ -41,4 +43,6 @@ class Profile(AbstractUser):
         verbose_name_plural = 'profiles'
 
     def __str__(self):
-        return self.username
+        return f'{self.first_name}-{self.tech}'
+
+    

@@ -1,0 +1,42 @@
+### listing all projects
+
+GET http://127.0.0.1:8000/tasks/?project=b3bf73e5-08a8-410a-bc17-55f109556407
+
+### create a task
+
+POST  http://127.0.0.1:8000/tasks/
+Content-Type: application/json
+
+{
+    "assigned_project": 7,
+    "assigned_to": 7,
+    "title": "environment setup",
+    "description": "set environments and collect all credentials",
+    "priority": "Medium"
+    
+}
+
+### retrieve a task
+
+GET   http://127.0.0.1:8000/tasks/2207987b-b37f-4f20-9126-9045654bba8a/
+
+
+### update a task
+
+PATCH    http://127.0.0.1:8000/tasks/2207987b-b37f-4f20-9126-9045654bba8a/
+Content-Type: application/json
+
+{
+    
+    "priority": "High"
+    
+}
+
+### delete a task
+
+DELETE  http://127.0.0.1:8000/tasks/2207987b-b37f-4f20-9126-9045654bba8a/
+
+
+###generate task using ai
+
+POST   http://127.0.0.1:8000/create-task-ai/fc383756-8de5-438c-9293-eb135b1a2b1f/

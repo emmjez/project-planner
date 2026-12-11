@@ -10,7 +10,8 @@ class ProfileSerializer(serializers.ModelSerializer):
 
         fields = ['username','first_name','email','password','role','tech']
 
-        write_only_fields = ['password']
+        extra_kwargs= {'password':{'write_only':True}
+                       }
 
         read_only_fields = ['email']
 
