@@ -18,9 +18,17 @@ from rest_framework.response import Response
 
 from planner.utils import generate_tasks 
 
+from django.db import transaction
+
+from planner.pagination import CustomPagination
+
+
+
 # Create your views here.
 
 class ProjectListCreateView(ListCreateAPIView):
+
+    pagination_class = CustomPagination
 
     queryset = Project.objects.filter(active_status=True)
 
@@ -40,6 +48,8 @@ class ProjectRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
         instance.save()
 
 class AssignedProjectListCreateView(ListCreateAPIView):
+
+    pagination_class = CustomPagination
 
     queryset = AssignedProject.objects.filter(active_status=True).select_related('project','coordinator').prefetch_related('developers')
 
@@ -62,6 +72,8 @@ class AssignedProjectRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
 
 
 class TaskListCreateView(ListCreateAPIView):
+
+    pagination_class = CustomPagination
 
     def get_queryset(self):
 
@@ -100,26 +112,44 @@ class TaskRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
 
 class TaskCreateWithAi(APIView):
 
-    def post(self,request,*args,**kwargs):
+     def post(self,request,*args,**kwargs):
 
         uuid = kwargs.get('uuid')
 
-        assigned_project = AssignedProject.objects.get(uuid=uuid)
+        try :
 
-        result = generate_tasks(assigned_project)
+            assigned_project = AssignedProject.objects.get(uuid=uuid)
 
-        print(result.tasks)
+            result = generate_tasks(assigned_project)
+
+            tasks = [Task(title=task.title,
+                      description=task.description,
+                      assigned_project=assigned_project,
+                      assigned_to_id=task.developer_id,
+                      priority=task.priority)  for task in result.tasks]
+
+            with transaction.atomic():
+        
+                Task.objects.bulk_create(tasks)
+
+                data = {'msg':'Tasks assigned successfully'}
+            
+                return Response(data,status=200)
+
+        except Exception as e :
+
+            print(e)
+
+            data = {'msg':'Failed to create Tasks'}
+
+            return Response(data,status=400)    
+
+        
 
 
 
-        return Response(status=200)
+# # f = open('','r')
 
+# # f.close()
 
-
-
-
-
-
-
-
-
+# with open('','r') as f :
